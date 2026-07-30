@@ -3,124 +3,192 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Магазин Standoff 2</title>
+    <title>Standoff 2 Store</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
-        body { background: #0d0d0d; color: #fff; }
-        .header { background: #1a1a1a; padding: 15px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #f5a623; flex-wrap: wrap; }
-        .logo { font-size: 24px; font-weight: bold; color: #f5a623; }
-        .logo span { color: #fff; }
-        .menu { display: flex; gap: 20px; flex-wrap: wrap; }
-        .menu a { color: #aaa; text-decoration: none; font-size: 16px; transition: 0.3s; }
-        .menu a:hover { color: #f5a623; }
-        .cart-icon { background: #f5a623; color: #000; padding: 6px 14px; border-radius: 20px; font-weight: bold; cursor: pointer; }
-        .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
-        .items { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 25px; }
-        .item { background: #1e1e1e; border-radius: 16px; padding: 20px; text-align: center; transition: 0.3s; border: 1px solid #2a2a2a; }
-        .item:hover { border-color: #f5a623; transform: translateY(-5px); }
-        .item img { max-width: 100%; border-radius: 12px; }
-        .item h3 { margin: 12px 0 6px; font-size: 18px; }
-        .item .price { color: #f5a623; font-weight: bold; font-size: 20px; }
-        .item button { background: #f5a623; color: #000; border: none; padding: 10px 20px; border-radius: 30px; font-weight: bold; cursor: pointer; margin-top: 10px; transition: 0.3s; }
-        .item button:hover { background: #d48f1e; }
-        .item button:disabled { background: #555; cursor: not-allowed; }
-        .cart { background: #1a1a1a; padding: 25px; border-radius: 16px; margin-top: 40px; border: 1px solid #2a2a2a; }
-        .cart h2 { margin-bottom: 15px; }
-        .cart .total { font-size: 22px; font-weight: bold; color: #f5a623; }
-        .checkout-btn { background: #4CAF50; color: #fff; border: none; padding: 14px 40px; border-radius: 30px; font-size: 20px; cursor: pointer; margin-top: 15px; transition: 0.3s; }
-        .checkout-btn:hover { background: #45a049; }
-        .checkout-btn:disabled { background: #555; cursor: not-allowed; }
-        #status { margin-top: 20px; padding: 15px; background: #1e4a1e; border: 2px solid #4CAF50; border-radius: 12px; display: none; font-size: 18px; color: #4CAF50; font-weight: bold; }
-        .footer { text-align: center; padding: 30px; color: #666; font-size: 14px; }
-        @media (max-width: 600px) { .header { flex-direction: column; gap: 10px; align-items: stretch; } .menu { justify-content: center; } .items { grid-template-columns: 1fr 1fr; } }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+        body { background: #0b0b0b; color: #e0e0e0; }
+        a { text-decoration: none; color: inherit; }
+
+        /* Верхняя плашка */
+        .top-bar { background: #1a1a1a; padding: 8px 20px; display: flex; justify-content: flex-end; font-size: 13px; color: #888; border-bottom: 1px solid #2a2a2a; }
+        .top-bar a { color: #f5a623; margin-left: 20px; }
+
+        /* Шапка */
+        .header { background: #141414; padding: 15px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #f5a623; flex-wrap: wrap; }
+        .logo { font-size: 28px; font-weight: 800; color: #f5a623; letter-spacing: -1px; }
+        .logo span { color: #fff; font-weight: 300; }
+        .nav { display: flex; gap: 25px; flex-wrap: wrap; }
+        .nav a { color: #ccc; font-size: 15px; font-weight: 500; transition: 0.3s; }
+        .nav a:hover { color: #f5a623; }
+        .nav a.active { color: #f5a623; border-bottom: 2px solid #f5a623; padding-bottom: 4px; }
+        .header-actions { display: flex; align-items: center; gap: 15px; }
+        .lang { color: #888; font-size: 14px; cursor: pointer; }
+        .lang:hover { color: #f5a623; }
+        .cart-btn { background: #f5a623; color: #000; padding: 8px 20px; border-radius: 30px; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.3s; border: none; }
+        .cart-btn:hover { background: #d48f1e; }
+
+        /* Контейнер */
+        .container { max-width: 1300px; margin: 0 auto; padding: 30px 20px; }
+
+        /* Баннер */
+        .banner { background: linear-gradient(135deg, #1a1a2e, #16213e); border-radius: 20px; padding: 40px; margin-bottom: 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; border: 1px solid #2a2a4a; }
+        .banner h1 { font-size: 36px; font-weight: 800; color: #fff; }
+        .banner h1 span { color: #f5a623; }
+        .banner p { color: #aaa; margin-top: 10px; font-size: 18px; }
+        .banner .btn { background: #f5a623; color: #000; padding: 14px 40px; border-radius: 40px; font-weight: 700; font-size: 18px; border: none; cursor: pointer; transition: 0.3s; }
+        .banner .btn:hover { background: #d48f1e; transform: scale(1.02); }
+
+        /* Категории */
+        .categories { display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 40px; }
+        .categories a { background: #1e1e1e; padding: 10px 24px; border-radius: 30px; font-size: 14px; font-weight: 500; color: #ccc; border: 1px solid #2a2a2a; transition: 0.3s; }
+        .categories a:hover { border-color: #f5a623; color: #f5a623; }
+
+        /* Сетка товаров */
+        .items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 25px; }
+
+        /* Карточка товара */
+        .item-card { background: #161616; border-radius: 16px; padding: 18px; text-align: center; border: 1px solid #242424; transition: 0.3s; }
+        .item-card:hover { border-color: #f5a623; transform: translateY(-6px); box-shadow: 0 8px 30px rgba(245, 166, 35, 0.1); }
+        .item-card img { width: 100%; max-width: 180px; border-radius: 12px; background: #0d0d0d; padding: 5px; }
+        .item-card h3 { font-size: 16px; margin: 12px 0 4px; font-weight: 600; }
+        .item-card .quality { font-size: 12px; color: #f5a623; text-transform: uppercase; letter-spacing: 1px; }
+        .item-card .price { font-size: 22px; font-weight: 800; color: #f5a623; margin: 8px 0; }
+        .item-card .old-price { font-size: 14px; color: #666; text-decoration: line-through; margin-left: 8px; }
+        .item-card button { background: #f5a623; color: #000; border: none; padding: 10px 0; width: 100%; border-radius: 30px; font-weight: 700; font-size: 15px; cursor: pointer; transition: 0.3s; margin-top: 8px; }
+        .item-card button:hover { background: #d48f1e; }
+        .item-card button:disabled { background: #333; color: #666; cursor: not-allowed; }
+
+        /* Корзина */
+        .cart-section { background: #121212; border-radius: 20px; padding: 30px; margin-top: 50px; border: 1px solid #242424; }
+        .cart-section h2 { font-size: 28px; margin-bottom: 10px; }
+        .cart-section .total { font-size: 24px; font-weight: 800; color: #f5a623; }
+        .cart-section .checkout { background: #4CAF50; color: #fff; border: none; padding: 14px 50px; border-radius: 40px; font-size: 20px; font-weight: 700; cursor: pointer; transition: 0.3s; margin-top: 15px; }
+        .cart-section .checkout:hover { background: #388E3C; }
+        .cart-section .checkout:disabled { background: #333; color: #666; cursor: not-allowed; }
+        #status { margin-top: 15px; padding: 15px; background: #1e4a1e; border: 2px solid #4CAF50; border-radius: 12px; display: none; font-size: 18px; color: #4CAF50; font-weight: 700; }
+
+        /* Футер */
+        .footer { text-align: center; padding: 40px 20px; color: #555; font-size: 13px; border-top: 1px solid #1a1a1a; margin-top: 40px; }
+
+        /* Адаптив */
+        @media (max-width: 768px) { .header { flex-direction: column; gap: 12px; } .nav { justify-content: center; } .banner { text-align: center; } .banner .btn { margin-top: 15px; } .items-grid { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 480px) { .items-grid { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
-    <div class="header">
+
+    <!-- Верхняя плашка -->
+    <div class="top-bar">
+        <span>💰 Баланс: 0 ₽</span>
+        <a href="#">Пополнить</a>
+        <a href="#">История</a>
+    </div>
+
+    <!-- Шапка -->
+    <header class="header">
         <div class="logo">🔫 <span>Standoff</span> 2</div>
-        <div class="menu">
-            <a href="#">Главная</a>
+        <nav class="nav">
+            <a href="#" class="active">Главная</a>
             <a href="#">Скины</a>
             <a href="#">Кейсы</a>
             <a href="#">Акции</a>
+            <a href="#">Поддержка</a>
+        </nav>
+        <div class="header-actions">
+            <span class="lang">🌐 RU</span>
+            <button class="cart-btn" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">🛒 Корзина</button>
         </div>
-        <div class="cart-icon" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">🛒 Корзина</div>
-    </div>
+    </header>
 
     <div class="container">
-        <h2 style="margin-bottom: 30px;">🔥 Популярные товары</h2>
-        <div class="items" id="items-container">
-            <!-- Товары будут добавлены через JS -->
+
+        <!-- Баннер -->
+        <div class="banner">
+            <div>
+                <h1>Пополни счёт <span>+20%</span></h1>
+                <p>Успей купить скины со скидкой до 50%</p>
+            </div>
+            <button class="btn">🔫 Купить сейчас</button>
         </div>
 
-        <div class="cart" id="cart">
+        <!-- Категории -->
+        <div class="categories">
+            <a href="#">🔥 Все</a>
+            <a href="#">🔫 Оружие</a>
+            <a href="#">🎯 Кейсы</a>
+            <a href="#">💎 Редкие</a>
+            <a href="#">🌟 Легендарные</a>
+        </div>
+
+        <!-- Товары -->
+        <div class="items-grid" id="items-grid"></div>
+
+        <!-- Корзина -->
+        <div class="cart-section" id="cart">
             <h2>🛒 Корзина</h2>
             <p id="cart-count">Товаров: 0</p>
             <p class="total" id="cart-total">Итого: 0 ₽</p>
-            <button class="checkout-btn" id="checkout-btn">💳 Оплатить</button>
+            <button class="checkout" id="checkout-btn">💳 Оплатить</button>
             <div id="status">✅ Оплачено! Спасибо за покупку.</div>
         </div>
+
     </div>
 
-    <div class="footer">© 2026 Standoff 2 Store. Все права защищены.</div>
+    <footer class="footer">
+        © 2026 Standoff 2 Store. Все права защищены. <a href="#" style="color:#f5a623;">Политика конфиденциальности</a>
+    </footer>
 
     <script>
         const items = [
-            { name: "Sting «Contender»", price: 199, img: "https://via.placeholder.com/150/2a2a2a/f5a623?text=Sting" },
-            { name: "MP7 «Contender» ST", price: 299, img: "https://via.placeholder.com/150/2a2a2a/f5a623?text=MP7" },
-            { name: "MP5 «Contender» ST", price: 399, img: "https://via.placeholder.com/150/2a2a2a/f5a623?text=MP5" },
-            { name: "Berettas «Contender» ST", price: 499, img: "https://via.placeholder.com/150/2a2a2a/f5a623?text=Berettas" },
-            { name: "AK-47 «Redline»", price: 699, img: "https://via.placeholder.com/150/2a2a2a/f5a623?text=AK-47" },
-            { name: "AWP «Hyper Beast»", price: 999, img: "https://via.placeholder.com/150/2a2a2a/f5a623?text=AWP" }
+            { name: "Sting «Contender»", price: 199, quality: "★ Редкий", img: "https://via.placeholder.com/200/1a1a1a/f5a623?text=Sting" },
+            { name: "MP7 «Contender» ST", price: 299, quality: "★ Редкий", img: "https://via.placeholder.com/200/1a1a1a/f5a623?text=MP7" },
+            { name: "MP5 «Contender» ST", price: 399, quality: "★ Редкий", img: "https://via.placeholder.com/200/1a1a1a/f5a623?text=MP5" },
+            { name: "Berettas «Contender» ST", price: 499, quality: "★ Редкий", img: "https://via.placeholder.com/200/1a1a1a/f5a623?text=Berettas" },
+            { name: "AK-47 «Redline»", price: 699, quality: "★ Легендарный", img: "https://via.placeholder.com/200/1a1a1a/f5a623?text=AK-47" },
+            { name: "AWP «Hyper Beast»", price: 999, quality: "★ Мифический", img: "https://via.placeholder.com/200/1a1a1a/f5a623?text=AWP" },
+            { name: "M4A4 «Howl»", price: 1499, quality: "★ Тайный", img: "https://via.placeholder.com/200/1a1a1a/f5a623?text=M4A4" },
+            { name: "Karambit «Fade»", price: 2999, quality: "★ Нож", img: "https://via.placeholder.com/200/1a1a1a/f5a623?text=Karambit" },
         ];
 
         let cart = [];
-        const container = document.getElementById('items-container');
+        const grid = document.getElementById('items-grid');
         const cartCount = document.getElementById('cart-count');
         const cartTotal = document.getElementById('cart-total');
         const statusDiv = document.getElementById('status');
         const checkoutBtn = document.getElementById('checkout-btn');
 
-        // Рендер товаров
-        items.forEach((item, index) => {
-            const div = document.createElement('div');
-            div.className = 'item';
-            div.innerHTML = `
+        items.forEach((item, idx) => {
+            const card = document.createElement('div');
+            card.className = 'item-card';
+            card.innerHTML = `
                 <img src="${item.img}" alt="${item.name}">
                 <h3>${item.name}</h3>
+                <div class="quality">${item.quality}</div>
                 <div class="price">${item.price} ₽</div>
-                <button data-index="${index}">В корзину</button>
+                <button data-index="${idx}">В корзину</button>
             `;
-            container.appendChild(div);
+            grid.appendChild(card);
         });
 
-        // Обработчик добавления в корзину
-        document.querySelectorAll('.item button').forEach(btn => {
+        document.querySelectorAll('.item-card button').forEach(btn => {
             btn.addEventListener('click', function() {
                 const idx = this.dataset.index;
-                const item = items[idx];
-                cart.push(item);
+                cart.push(items[idx]);
                 this.textContent = '✅ В корзине';
                 this.disabled = true;
                 updateCart();
             });
         });
 
-        // Обновление корзины
         function updateCart() {
             const total = cart.reduce((sum, i) => sum + i.price, 0);
             cartCount.textContent = `Товаров: ${cart.length}`;
             cartTotal.textContent = `Итого: ${total} ₽`;
-            if (cart.length > 0) {
-                checkoutBtn.disabled = false;
-                checkoutBtn.textContent = '💳 Оплатить';
-            } else {
-                checkoutBtn.disabled = true;
-                checkoutBtn.textContent = 'Корзина пуста';
-            }
+            checkoutBtn.disabled = cart.length === 0;
+            if (cart.length === 0) checkoutBtn.textContent = 'Корзина пуста';
+            else checkoutBtn.textContent = '💳 Оплатить';
         }
 
-        // Оплата
         checkoutBtn.addEventListener('click', function() {
             if (cart.length === 0) return;
             statusDiv.style.display = 'block';
@@ -129,8 +197,7 @@
             this.textContent = '✔ Оплачено';
             cart = [];
             updateCart();
-            // Перезагрузить кнопки товаров
-            document.querySelectorAll('.item button').forEach(btn => {
+            document.querySelectorAll('.item-card button').forEach(btn => {
                 btn.textContent = 'В корзину';
                 btn.disabled = false;
             });
@@ -138,5 +205,6 @@
 
         updateCart();
     </script>
+
 </body>
 </html>
