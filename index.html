@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Магазин Standoff 2</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #1a1a1a; color: white; }
+        .header { background: #2a2a2a; padding: 20px; text-align: center; border-bottom: 2px solid #ff6600; }
+        .header h1 { color: #ff6600; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .item { background: #333; border-radius: 12px; padding: 15px; margin: 10px; display: inline-block; width: 200px; text-align: center; }
+        .item button { background: #ff6600; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-size: 16px; }
+        .item button:hover { background: #e65c00; }
+        .cart { background: #222; padding: 20px; border-radius: 12px; margin-top: 30px; }
+        .cart button { background: #4CAF50; color: white; border: none; padding: 15px 30px; border-radius: 30px; font-size: 18px; cursor: pointer; }
+        .cart button:hover { background: #45a049; }
+        #status { margin-top: 20px; padding: 15px; background: #2a2a2a; border-radius: 10px; display: none; }
+        .paid { background: #1e4a1e !important; border: 2px solid #4CAF50; }
+        .paid-text { color: #4CAF50; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔫 STANDOFF 2 STORE</h1>
+        <p>Пополни счёт и получи бонусы</p>
+    </div>
+
+    <div class="container">
+        <h2>🔥 Товары</h2>
+        <div class="item">
+            <h3>Sting "Contender"</h3>
+            <p>199 ₽</p>
+            <button class="buy-btn" data-price="199">Купить</button>
+        </div>
+        <div class="item">
+            <h3>MP7 "Contender" ST</h3>
+            <p>299 ₽</p>
+            <button class="buy-btn" data-price="299">Купить</button>
+        </div>
+        <div class="item">
+            <h3>MP5 "Contender" ST</h3>
+            <p>399 ₽</p>
+            <button class="buy-btn" data-price="399">Купить</button>
+        </div>
+        <div class="item">
+            <h3>Berettas "Contender" ST</h3>
+            <p>499 ₽</p>
+            <button class="buy-btn" data-price="499">Купить</button>
+        </div>
+
+        <div class="cart">
+            <h3>🛒 Корзина</h3>
+            <p id="cart-total">Итого: 0 ₽</p>
+            <button id="checkout-btn">💳 Оплатить</button>
+            <div id="status"></div>
+        </div>
+    </div>
+
+    <script>
+        let total = 0;
+
+        // Все кнопки "Купить" добавляют товар в корзину
+        document.querySelectorAll('.buy-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const price = parseInt(this.dataset.price);
+                total += price;
+                document.getElementById('cart-total').textContent = 'Итого: ' + total + ' ₽';
+                this.textContent = '✅ В корзине';
+                this.disabled = true;
+                this.style.background = '#555';
+            });
+        });
+
+        // Кнопка "Оплатить" — сразу показывает "Оплачено"
+        document.getElementById('checkout-btn').addEventListener('click', function() {
+            const statusDiv = document.getElementById('status');
+            statusDiv.style.display = 'block';
+            statusDiv.className = 'paid';
+            statusDiv.innerHTML = '<span class="paid-text">✅ Оплачено! Спасибо за покупку.</span>';
+            this.disabled = true;
+            this.textContent = '✔ Оплачено';
+            
+            // Сброс корзины
+            total = 0;
+            document.getElementById('cart-total').textContent = 'Итого: 0 ₽';
+        });
+    </script>
+</body>
+</html>
